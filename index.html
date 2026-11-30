@@ -62,6 +62,14 @@
         </select>
       </div>
 
+      <div class="form-row">
+        <label for="tabletCount">Tablets per dose</label>
+        <select id="tabletCount">
+          <option value="1" selected>1 tablet (servos 1 and 2)</option>
+          <option value="2">2 tablets (servos 1, 2, 3 and 4)</option>
+        </select>
+      </div>
+
       <div id="timeInputs" class="time-inputs"></div>
 
       <button id="saveBtn" class="btn" type="button">Save schedule</button>
@@ -80,10 +88,7 @@
 
     <!-- History -->
     <section class="panel">
-      <div class="panel-head">
-        <h2>Dose history</h2>
-        <button id="clearBtn" class="btn btn-small btn-danger" type="button">Clear history</button>
-      </div>
+      <h2>Dose history</h2>
       <table>
         <thead>
           <tr>
