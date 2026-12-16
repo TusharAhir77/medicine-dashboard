@@ -2,8 +2,8 @@
 //  SETTINGS
 // =====================================================
 const DEMO_MODE    = false;   // true = fake data (no device needed), false = real Blynk data
-const BLYNK_TOKEN  = "wq1qW3d_IbSSHFtNwZFmlVCeRlvJ-ekl";
-const BLYNK_SERVER = "https://blr1.blynk.cloud";
+const BLYNK_TOKEN  = "wq1qW3d_IbSSHFtNwZFmlVCeRlvJ-ekl";   // regenerate the old one in the Blynk console
+const BLYNK_SERVER = "https://blynk.cloud";
 const REFRESH_MS   = 3000;    // update every 3 seconds
 
 // =====================================================
@@ -14,6 +14,11 @@ const el = (id) => document.getElementById(id);
 // What the dashboard is currently using
 let currentSchedule = ["08:00", "14:00", "21:00"];
 let currentTablets  = 1;
+
+// Show the current "tablets per dose" on its card
+function updateTabletViews() {
+  el("tabletsCard").textContent = currentTablets;
+}
 
 function setOnline(isOnline, label) {
   el("statusDot").className = "dot " + (isOnline ? "online" : "offline");
@@ -195,7 +200,7 @@ function renderScheduleList(times) {
     const b = document.createElement("span");
     const c = document.createElement("span");
     a.textContent = "Dose " + (i + 1);
-    b.textContent = time;
+    b.textContent = time + "  ·  " + currentTablets + (currentTablets === 1 ? " tablet" : " tablets");
     c.className = "badge pending";
     c.textContent = "Pending";
     li.append(a, b, c);
@@ -255,6 +260,7 @@ async function saveSchedule() {
     el("tabletCount").value = tablets;
     renderTimeInputs(times.length, times);
     renderScheduleList(times);
+    updateTabletViews();
 
     const tabletText = tablets + (tablets === 1 ? " tablet" : " tablets") + " per dose";
     showMsg(
@@ -301,6 +307,7 @@ async function loadSchedule() {
   el("tabletCount").value = tablets;
   renderTimeInputs(times.length, times);
   renderScheduleList(times);
+  updateTabletViews();
 }
 
 // When the user changes the number of doses, redraw the boxes
