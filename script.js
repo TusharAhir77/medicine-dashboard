@@ -2,7 +2,7 @@
 //  SETTINGS
 // =====================================================
 const DEMO_MODE    = false;   // true = fake data (no device needed), false = real Blynk data
-const BLYNK_TOKEN  = "wq1qW3d_IbSSHFtNwZFmlVCeRlvJ-ekl";   // regenerate the old one in the Blynk console
+const BLYNK_TOKEN  = "hiL_W8GAHhmAr-5htPbnuiSw7zX9PmWq";   // regenerate the old one in the Blynk console
 const BLYNK_SERVER = "https://blynk.cloud";
 const REFRESH_MS   = 3000;    // update every 3 seconds
 
